@@ -1,0 +1,9 @@
+<div class="layout min-h-screen" [class.collapsed]="isSidebarCollapsed">
+  <app-sidebar [isCollapsed]="isSidebarCollapsed" (closeSidebar)="isSidebarCollapsed = true"></app-sidebar>
+  <main class="main-content">
+    <app-navbar (toggleMenu)="toggleSidebar()"></app-navbar>
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

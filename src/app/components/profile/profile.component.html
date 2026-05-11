@@ -1,0 +1,129 @@
+<div class="animate-fade-in">
+  <div class="page-header mb-4">
+    <h2>Mon Profil</h2>
+  </div>
+
+  <!-- ─── Skeleton Loading State ────────────────────────────── -->
+  <div class="card glass profile-card" *ngIf="isLoading">
+    <div class="profile-header">
+      <div class="avatar-large">
+        <div class="skeleton skeleton-circle" style="width:100px;height:100px"></div>
+      </div>
+      <div class="profile-title" style="flex:1">
+        <div class="skeleton skeleton-text" style="width:180px;height:1.5rem;margin-bottom:0.5rem"></div>
+        <div class="skeleton skeleton-text sm" style="width:120px"></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div style="display:flex;gap:1.5rem;padding:0 2rem">
+        <div class="skeleton skeleton-text" style="width:130px;height:1rem;margin:1.25rem 0"></div>
+        <div class="skeleton skeleton-text" style="width:150px;height:1rem;margin:1.25rem 0"></div>
+      </div>
+    </div>
+    <div class="tab-content">
+      <div class="form-grid">
+        <div class="form-group" *ngFor="let i of skeletonFields">
+          <div class="skeleton skeleton-text sm" style="width:100px;margin-bottom:0.5rem"></div>
+          <div class="skeleton" style="height:42px;width:100%;border-radius:0.5rem"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="alert alert-danger" *ngIf="errorMessage && !isLoading">
+    <span>⚠️</span> {{ errorMessage }}
+  </div>
+
+  <div class="card glass profile-card" *ngIf="!isLoading && !errorMessage">
+    <div class="profile-header">
+      <!-- <div class="avatar-large">
+        <img [src]="'https://ui-avatars.com/api/?name=' + user.name + '&background=0D8ABC&color=fff&size=100'"
+          alt="User">
+        <button class="edit-avatar-btn">✏️</button>
+      </div> -->
+      <div class="profile-title">
+        <h3>{{ user.name }}</h3>
+        <p class="text-muted">{{ user.partnerName }}</p>
+        <!-- Badge statut compte -->
+        <span class="badge" [class.badge-success]="user.btEnabled" [class.badge-danger]="!user.btEnabled">
+          {{ user.btEnabled ? 'Compte actif' : 'Compte désactivé' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'info'" (click)="setTab('info')">
+        Mes Informations
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'security'" (click)="setTab('security')">
+        Sécurité & Mot de passe
+      </button>
+    </div>
+
+    <div class="tab-content">
+
+      <!-- Informations Tab -->
+      <div *ngIf="activeTab === 'info'" class="animate-fade-in">
+        <form (ngSubmit)="saveInfo()">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom complet</label>
+              <input type="text" class="form-control" [(ngModel)]="user.name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Identifiant</label>
+              <input type="text" class="form-control" [(ngModel)]="user.handle" name="handle" readonly>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" [(ngModel)]="user.email" name="email" readonly>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Téléphone (MSISDN)</label>
+              <!-- ✅ "msisdn" au lieu de "phone" -->
+              <input type="tel" class="form-control" [(ngModel)]="user.msisdn" name="msisdn"
+                pattern="[0-9]{9}" maxlength="9" (keypress)="onlyNumbers($event)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Partenaire</label>
+              <!-- ✅ "partnerName" au lieu de "company" -->
+              <input type="text" class="form-control" [(ngModel)]="user.partnerName" name="partnerName" readonly>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ID Banque Externe</label>
+              <input type="text" class="form-control" [value]="user.idBanqueExterne" name="idBanqueExterne" readonly>
+            </div>
+          </div>
+          <div class="form-actions mt-4">
+            <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Security Tab -->
+      <div *ngIf="activeTab === 'security'" class="animate-fade-in">
+        <form (ngSubmit)="changePassword()">
+          <div class="form-group">
+            <label class="form-label">Mot de passe actuel</label>
+            <input type="password" class="form-control" [(ngModel)]="passwords.current" name="current" required>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nouveau mot de passe</label>
+              <input type="password" class="form-control" [(ngModel)]="passwords.new" name="new" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmer le mot de passe</label>
+              <input type="password" class="form-control" [(ngModel)]="passwords.confirm" name="confirm" required>
+            </div>
+          </div>
+          <div class="form-actions mt-4">
+            <button type="submit" class="btn btn-primary">Mettre à jour le mot de passe</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

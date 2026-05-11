@@ -1,0 +1,34 @@
+.layout {
+  display: flex;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  transition: all 0.3s ease;
+}
+
+.layout.collapsed .main-content {
+  margin-left: 0;
+  width: 100%;
+}
+
+.content-area {
+  padding: 2rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+  .content-area {
+    padding: 1rem;
+  }
+}

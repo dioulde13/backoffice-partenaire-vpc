@@ -1,0 +1,153 @@
+<div class="animate-fade-in">
+  <div class="page-header mb-4">
+    <div class="header-left">
+      <h2>Gestion des Utilisateurs</h2>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="form-control search-input" placeholder="Rechercher un utilisateur..."
+          [(ngModel)]="searchTerm" (input)="onSearch()">
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="openModal()">
+      <span class="icon">➕</span> Ajouter un utilisateur
+    </button>
+  </div>
+
+  <div class="card table-card" *ngIf="!isLoading">
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Partenaire</th>
+            <th>Statut</th>
+            <th>Date Création</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td><span class="font-bold">{{ user.name }}</span></td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.msisdn }}</td>
+            <td>
+              <span class="type-badge">{{ user.partnerName || getPartnerName(user.idBanqueExterne) }}</span>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="user.btEnabled ? 'status-validé' : 'status-echoué'">
+                {{ user.btEnabled ? 'Actif' : 'Désactivé' }}
+              </span>
+            </td>
+            <td>{{ user.dtCreated | date:'dd/MM/yyyy HH:mm':'+0000' }}</td>
+          </tr>
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="6" class="text-center text-muted py-4">Aucun utilisateur trouvé.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Skeleton Loading -->
+  <div class="card table-card" *ngIf="isLoading">
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Partenaire</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of [1,2,3,4,5]">
+            <td><div class="skeleton" style="width:120px;height:1rem"></div></td>
+            <td><div class="skeleton" style="width:160px;height:1rem"></div></td>
+            <td><div class="skeleton" style="width:100px;height:1rem"></div></td>
+            <td><div class="skeleton" style="width:80px;height:20px;border-radius:6px"></div></td>
+            <td><div class="skeleton" style="width:70px;height:22px;border-radius:999px"></div></td>
+            <td><div class="skeleton" style="width:110px;height:1rem"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── Modal Ajouter Utilisateur ────────────────────────── -->
+<div class="modal-overlay" *ngIf="showAddModal" (click)="closeModal()">
+  <div class="modal-content animate-scale-up" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Nouvel Utilisateur</h3>
+      <button class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+    
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-control" name="name" [(ngModel)]="newUser.name" 
+              #nameInput="ngModel" required placeholder="Ex: Jean Dupont"
+              [class.invalid]="nameInput.invalid && (nameInput.dirty || nameInput.touched || userForm.submitted)">
+            <span class="error-text" *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched || userForm.submitted)">
+              Le nom est obligatoire.
+            </span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="newUser.email" 
+              #emailInput="ngModel" required email placeholder="email@exemple.com"
+              [class.invalid]="emailInput.invalid && (emailInput.dirty || emailInput.touched || userForm.submitted)">
+            <span class="error-text" *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched || userForm.submitted)">
+              Veuillez saisir un email valide.
+            </span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input type="text" class="form-control" name="msisdn" [(ngModel)]="newUser.msisdn" 
+              #phoneInput="ngModel" required pattern="[0-9]{9}" maxlength="9" placeholder="6XXXXXXXX"
+              (keypress)="onlyNumbers($event)"
+              [class.invalid]="phoneInput.invalid && (phoneInput.dirty || phoneInput.touched || userForm.submitted)">
+            <span class="error-text" *ngIf="phoneInput.invalid && (phoneInput.dirty || phoneInput.touched || userForm.submitted)">
+              Le numéro doit contenir exactement 9 chiffres.
+            </span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-control" name="password" [(ngModel)]="newUser.password" 
+              #passInput="ngModel" required minlength="6" placeholder="••••••••"
+              [class.invalid]="passInput.invalid && (passInput.dirty || passInput.touched || userForm.submitted)">
+            <span class="error-text" *ngIf="passInput.invalid && (passInput.dirty || passInput.touched || userForm.submitted)">
+              Le mot de passe doit faire au moins 6 caractères.
+            </span>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Partenaire (Banque/Entité)</label>
+            <select class="form-control" name="idBanqueExterne" [(ngModel)]="newUser.idBanqueExterne" 
+              #partnerInput="ngModel" required
+              [class.invalid]="partnerInput.invalid && (partnerInput.dirty || partnerInput.touched || userForm.submitted)">
+              <option value="">Sélectionnez un partenaire</option>
+              <option *ngFor="let p of partners" [value]="p.id">{{ p.vcNom }}</option>
+            </select>
+            <span class="error-text" *ngIf="partnerInput.invalid && (partnerInput.dirty || partnerInput.touched || userForm.submitted)">
+              Veuillez sélectionner un partenaire.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving">
+          {{ isSaving ? 'Création...' : 'Créer l\'utilisateur' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

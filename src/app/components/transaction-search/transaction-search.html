@@ -1,0 +1,177 @@
+<div class="page">
+    <h2 class="page-title">Vérification statut transaction</h2>
+
+    <!-- Recherche -->
+    <div class="card search-card">
+        <div class="search-row">
+            <input type="text" class="ref-input" placeholder="REF-2026-..." [(ngModel)]="referenceInput"
+                (keydown.enter)="rechercher()" [disabled]="isLoading" autocomplete="off" spellcheck="false" />
+            <button class="btn btn-primary" (click)="rechercher()" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Rechercher</span>
+                <span *ngIf="isLoading" class="btn-loading">
+                    <span class="spinner"></span> Recherche...
+                </span>
+            </button>
+        </div>
+        <div class="alert alert-danger mt-4" *ngIf="errorMessage">
+            <span>⚠️</span>
+            {{ errorMessage }}
+        </div>
+    </div>
+
+    <!-- État vide -->
+    <div class="card empty-state" *ngIf="!isLoading && !transaction && !errorMessage">
+        <div class="empty-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+            </svg>
+        </div>
+        <p class="empty-title">Aucune transaction affichée</p>
+        <p class="empty-sub">Entrez une référence pour afficher les détails</p>
+    </div>
+
+    <!-- Skeleton Loading -->
+    <div class="card result-card" *ngIf="isLoading">
+        <div class="result-header">
+            <div class="skeleton" style="width:140px;height:26px;border-radius:999px"></div>
+            <div class="skeleton" style="width:80px;height:22px;border-radius:999px"></div>
+        </div>
+        <div class="result-body">
+            <div class="section-block">
+                <div class="skeleton" style="width:100px;height:12px;margin-bottom:12px"></div>
+                <div class="detail-grid">
+                    <div *ngFor="let i of [1,2,3,4]" class="info-item">
+                        <div class="skeleton" style="width:80px;height:10px;margin-bottom:6px"></div>
+                        <div class="skeleton" style="width:130px;height:14px"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-block">
+                <div class="skeleton" style="width:80px;height:12px;margin-bottom:12px"></div>
+                <div class="detail-grid">
+                    <div *ngFor="let i of [1,2,3,4,5]" class="info-item">
+                        <div class="skeleton" style="width:80px;height:10px;margin-bottom:6px"></div>
+                        <div class="skeleton" style="width:130px;height:14px"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="montant-box">
+                <div class="skeleton" style="width:90px;height:14px"></div>
+                <div class="skeleton" style="width:160px;height:28px"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="actions">
+                <div class="skeleton" style="width:150px;height:40px;border-radius:0.5rem"></div>
+                <div class="skeleton" style="width:120px;height:40px;border-radius:0.5rem"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Résultat -->
+    <div class="card result-card" *ngIf="!isLoading && transaction">
+
+        <div class="result-header">
+            <span class="ref-pill">{{ getRef(transaction) }}</span>
+            <span class="badge" [ngClass]="statutClass">{{ statutLabel }}</span>
+        </div>
+
+        <div class="result-body">
+
+            <!-- Identifiants -->
+            <div class="section-block">
+                <p class="section-title">Identifiants</p>
+                <div class="detail-grid">
+                    <div class="info-item">
+                        <p class="info-label">Référence</p>
+                        <p class="info-value mono">{{ getRef(transaction) }}</p>
+                    </div>
+                    <!-- <div class="info-item">
+                        <p class="info-label">ID interne</p>
+                        <p class="info-value mono">{{ transaction.id }}</p>
+                    </div> -->
+                    <div class="info-item">
+                        <p class="info-label">Référence partenaire</p>
+                        <p class="info-value mono small">{{ transaction.ReferencePartenaire }}</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">N° vignette complet</p>
+                        <p class="info-value mono">{{ transaction.vcNumVignetteComplet }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client & Transaction -->
+            <div class="section-block">
+                <p class="section-title">Client &amp; transaction</p>
+                <div class="detail-grid">
+                    <div class="info-item">
+                        <p class="info-label">Date &amp; heure</p>
+                        <p class="info-value">{{ getDate(transaction) | date:'dd/MM/yyyy HH:mm':'+0000' }}</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Téléphone client</p>
+                        <p class="info-value">{{ getPhone(transaction) }}</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Mode d'achat</p>
+                        <p class="info-value">{{ transaction.vcModeAchat }}</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Statut</p>
+                        <p class="info-value" [ngClass]="statutClass + '-text'">{{ transaction.vcStatut }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Véhicule -->
+            <div class="section-block">
+                <p class="section-title">Véhicule</p>
+                <div class="detail-grid">
+                    <div class="info-item">
+                        <p class="info-label">Plaque</p>
+                        <p class="info-value mono">{{ transaction.vcPlaque }}</p>
+                    </div>
+                    <!-- <div class="info-item">
+                        <p class="info-label">Plaque (non formatée)</p>
+                        <p class="info-value mono">{{ transaction.vcPlaqueNonFormat }}</p>
+                    </div> -->
+                    <div class="info-item">
+                        <p class="info-label">Châssis</p>
+                        <p class="info-value mono">{{ transaction.vcChassi }}</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Type de vignette</p>
+                        <p class="info-value">{{ transaction.vcType | titlecase }}</p>
+                    </div>
+                    <div class="info-item full-width">
+                        <p class="info-label">Vignette</p>
+                        <p class="info-value">{{ transaction.vcDescription }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Montant -->
+            <div class="montant-box">
+                <span class="montant-label">Montant total</span>
+                <span>
+                    <span class="montant-value">{{ getAmount(transaction) | number:'1.0-0' }}</span>
+                    <span class="montant-currency">GNF</span>
+                </span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" (click)="reinitialiser()">
+                    Nouvelle recherche
+                </button>
+                <!-- <button class="btn btn-primary" (click)="exporterCSV()">
+                    Exporter CSV
+                </button> -->
+            </div>
+
+        </div>
+    </div>
+</div>

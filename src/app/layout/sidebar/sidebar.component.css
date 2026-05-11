@@ -1,0 +1,113 @@
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: var(--card-bg);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000; /* Plus haut que le navbar (1050) pour survoler */
+  transition: all 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  transform: translateX(-100%);
+  border-right: none;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  object-fit: contain;
+}
+
+.sidebar-header {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-header h2 { 
+  color: var(--primary-color); 
+  margin: 0; 
+  font-size: 1.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close-btn { 
+  background: none; 
+  border: none; 
+  font-size: 1.5rem; 
+  color: var(--text-main); 
+  cursor: pointer; 
+}
+
+.nav-links { list-style: none; padding: 0; }
+.nav-links li { margin-bottom: 0.5rem; }
+.nav-links a { 
+  display: flex; 
+  align-items: center; 
+  padding: 0.75rem 1rem; 
+  border-radius: 0.5rem; 
+  color: var(--text-main); 
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-links a:hover, .nav-links a.active { background-color: rgba(79, 70, 229, 0.1); color: var(--primary-color); font-weight: 500; }
+.nav-links .icon { margin-right: 0.75rem; font-size: 1.25rem; min-width: 24px; }
+
+.sidebar-overlay { 
+  display: none; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  bottom: 0; 
+  background: rgba(0,0,0,0.5); 
+  z-index: 1999; 
+}
+
+@media (max-width: 768px) {
+  .sidebar { 
+    transform: translateX(-100%); 
+    width: 250px;
+    padding: 1.5rem;
+  }
+  .sidebar:not(.collapsed) { 
+    transform: translateX(0); 
+  }
+  .sidebar-overlay { 
+    display: block; 
+  }
+  .close-btn { display: block; }
+}
+
+@media (min-width: 769px) {
+  .close-btn { display: none; }
+}

@@ -1,0 +1,300 @@
+.page {
+  /* max-width: 800px; */
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+/* ─── Search Card ─────────────────────────────────── */
+.search-card {
+  padding: 2rem;
+  margin-bottom: 2rem;
+  background: white;
+}
+
+.search-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.ref-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid #e5e7eb;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.ref-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* ─── Result Card ─────────────────────────────────── */
+.result-card {
+  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
+}
+
+.result-header {
+  padding: 1.25rem 1.5rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ref-pill {
+  font-weight: 700;
+  color: var(--primary-color);
+  background: rgba(79, 70, 229, 0.08);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.result-body {
+  padding: 1.5rem;
+}
+
+/* ─── Sections ────────────────────────────────────── */
+.section-block {
+  margin-bottom: 1.75rem;
+}
+
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* ─── Detail Grid ─────────────────────────────────── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.info-label {
+  font-size: 0.78rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.info-value.mono {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.info-value.mono.small {
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+/* ─── Statut texte coloré ─────────────────────────── */
+.badge-valide-text {
+  color: #166534;
+}
+
+.badge-en_attente-text {
+  color: #854d0e;
+}
+
+.badge-echec-text {
+  color: #991b1b;
+}
+
+/* ─── Montant Box ─────────────────────────────────── */
+.montant-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.montant-label {
+  font-size: 0.95rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.montant-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.montant-currency {
+  font-size: 1rem;
+  color: #64748b;
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+
+.divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 1.5rem 0;
+}
+
+/* ─── Actions ─────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.btn-secondary {
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  color: #475569;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* ─── Empty State ─────────────────────────────────── */
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: white;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.empty-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.empty-sub {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* ─── Badges ──────────────────────────────────────── */
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-valide {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-en_attente {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.badge-echec {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ─── Skeleton ────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+  display: block;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Responsive ──────────────────────────────────── */
+@media (max-width: 640px) {
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

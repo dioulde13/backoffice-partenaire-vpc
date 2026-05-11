@@ -1,0 +1,102 @@
+<div class="animate-fade-in">
+  <div class="dashboard-header mb-4">
+    <h2>Tableau de bord</h2>
+    <div class="stats-filters">
+      <div class="date-group">
+        <label>Du</label>
+        <input type="date" class="form-control-sm" [(ngModel)]="filter.startDate">
+      </div>
+      <div class="date-group">
+        <label>Au</label>
+        <input type="date" class="form-control-sm" [(ngModel)]="filter.endDate">
+      </div>
+      <button class="btn btn-primary btn-sm" (click)="applyFilters()" [disabled]="isLoading">
+        Filtrer
+      </button>
+      <button class="btn btn-outline btn-sm" (click)="resetFilters()" [disabled]="isLoading" title="Réinitialiser">
+        <span class="icon">🔄</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── Skeleton Loading State ────────────────────────────── -->
+  <div class="stats-grid" *ngIf="isLoading">
+    <div class="stat-card card" *ngFor="let i of [1,2,3,4]">
+      <div class="skeleton skeleton-icon"></div>
+      <div class="skeleton-lines">
+        <div class="skeleton skeleton-text sm" style="width:80px"></div>
+        <div class="skeleton skeleton-text lg" style="width:120px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="alert alert-danger" *ngIf="errorMessage && !isLoading">
+    <span>⚠️</span> {{ errorMessage }}
+    <button class="btn btn-sm btn-outline" (click)="loadStats()" style="margin-left: auto;">Réessayer</button>
+  </div>
+
+  <!-- Cartes de stats -->
+  <div class="stats-grid" *ngIf="!isLoading && !errorMessage">
+    <div class="stat-card card">
+      <div class="stat-icon bg-primary-light">💰</div>
+      <div class="stat-info">
+        <span class="stat-label">Total Transactions</span>
+        <h3 class="stat-value">{{ stats.totalMontant | number:'1.0-0' }} GNF</h3>
+      </div>
+    </div>
+
+    <div class="stat-card card">
+      <div class="stat-icon bg-success-light">✅</div>
+      <div class="stat-info">
+        <span class="stat-label">Réussies</span>
+        <h3 class="stat-value text-success">{{ stats.reussies | number:'1.0-0'}}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card card">
+      <div class="stat-icon bg-warning-light">⏳</div>
+      <div class="stat-info">
+        <span class="stat-label">En attente</span>
+        <h3 class="stat-value text-warning">{{ stats.enAttente | number:'1.0-0' }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card card">
+      <div class="stat-icon bg-danger-light">❌</div>
+      <div class="stat-info">
+        <span class="stat-label">Échecs</span>
+        <h3 class="stat-value text-danger">{{ stats.echecs | number:'1.0-0' }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-section card mt-4" [hidden]="isLoading || errorMessage">
+    <div class="chart-header">
+      <h3 class="section-title">Répartition par statut</h3>
+      <span class="text-muted text-sm">Total: {{ stats.totalTransactions | number }} transactions</span>
+    </div>
+    <div class="chart-container">
+      <div class="chart-wrapper">
+        <canvas #statsChart></canvas>
+      </div>
+      <div class="chart-legend-custom">
+        <div class="legend-item">
+          <span class="dot bg-success"></span>
+          <span class="label">Réussies</span>
+          <span class="value">{{ barWidth(stats.reussies) }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot bg-warning"></span>
+          <span class="label">En attente</span>
+          <span class="value">{{ barWidth(stats.enAttente) }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot bg-danger"></span>
+          <span class="label">Échecs</span>
+          <span class="value">{{ barWidth(stats.echecs) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
