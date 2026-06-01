@@ -29,11 +29,31 @@ export class TransactionSearch {
   get statutLabel(): string {
     if (!this.transaction) return '';
     const statut = this.getStatus(this.transaction).toLowerCase();
-    if (statut.includes('valid') || statut.includes('réussi') || statut.includes('reussi') ||
-      statut.includes('success') || statut.includes('confirmé')) return 'Validé';
-    if (statut.includes('attente') || statut.includes('pending') || statut.includes('en cours')) return 'En attente';
-    if (statut.includes('échec') || statut.includes('echec') || statut.includes('echoue') ||
-      statut.includes('échoué') || statut.includes('fail') || statut.includes('annul')) return 'Échoué';
+
+    if (
+      statut.includes('valid') ||
+      statut.includes('réussi') ||
+      statut.includes('reussi') ||
+      statut.includes('success') ||
+      statut.includes('confirmé')
+    )
+      return 'Validé';
+
+    if (statut.includes('attente') || statut.includes('pending') || statut.includes('en cours'))
+      return 'En attente';
+
+    if (
+      statut.includes('échec') ||
+      statut.includes('echec') ||
+      statut.includes('echoue') ||
+      statut.includes('échoué') ||
+      statut.includes('fail')
+    )
+      return 'Échoué';
+
+    if (statut.includes('annul') || statut.includes('canceled') || statut.includes('cancelled'))
+      return 'Annulé';
+
     return this.getStatus(this.transaction);
   }
 
@@ -41,12 +61,15 @@ export class TransactionSearch {
     const label = this.statutLabel.toLowerCase();
     if (label.includes('valid')) return 'badge-valide';
     if (label.includes('attente')) return 'badge-en_attente';
-    if (label.includes('choué') || label.includes('chou')) return 'badge-echec';
+    if (label.includes('choué')) return 'badge-echec';
+    if (label.includes('annul')) return 'badge-annule';
     return '';
   }
 
   getRef(tx: Transaction): string {
-    return tx.vcReference || tx.ReferencePartenaire || tx.Reference || tx.reference || tx['Ref'] || '';
+    return (
+      tx.vcReference || tx.ReferencePartenaire || tx.Reference || tx.reference || tx['Ref'] || ''
+    );
   }
 
   getDate(tx: Transaction): string {
@@ -63,7 +86,7 @@ export class TransactionSearch {
     if (!d) return '';
     const date = new Date(d);
     const pad = (n: number) => n.toString().padStart(2, '0');
-    
+
     const year = date.getFullYear();
     const month = pad(date.getMonth() + 1);
     const day = pad(date.getDate());
@@ -75,7 +98,15 @@ export class TransactionSearch {
   }
 
   getPhone(tx: Transaction): string {
-    return tx.vcMsisdn || tx.TelephoneClient || tx.Telephone || tx.telephoneClient || tx.phone || tx['Phone'] || '';
+    return (
+      tx.vcMsisdn ||
+      tx.TelephoneClient ||
+      tx.Telephone ||
+      tx.telephoneClient ||
+      tx.phone ||
+      tx['Phone'] ||
+      ''
+    );
   }
 
   getAmount(tx: Transaction): number {
@@ -104,16 +135,13 @@ export class TransactionSearch {
         console.log('Transaction trouvée:', data);
         this.isLoading = false;
         this.transaction = data;
-        // this.notify.success('Transaction trouvée.');
         this.cdr.detectChanges();
       },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || `Aucune transaction trouvée pour « ${ref} ».`;
-        // this.notify.error(this.errorMessage);
         this.cdr.detectChanges();
-
-      }
+      },
     });
   }
 
@@ -127,8 +155,21 @@ export class TransactionSearch {
     if (!this.transaction) return;
     const tx = this.transaction;
     const rows = [
-      ['Référence', 'Référence partenaire', 'ID', 'N° vignette', 'Date', 'Téléphone',
-        'Plaque', 'Châssis', 'Description', 'Type', 'Mode achat', 'Montant (FCFA)', 'Statut'],
+      [
+        'Référence',
+        'Référence partenaire',
+        'ID',
+        'N° vignette',
+        'Date',
+        'Téléphone',
+        'Plaque',
+        'Châssis',
+        'Description',
+        'Type',
+        'Mode achat',
+        'Montant (GNF)',
+        'Statut',
+      ],
       [
         this.getRef(tx),
         tx.ReferencePartenaire || '',
@@ -142,10 +183,10 @@ export class TransactionSearch {
         tx.vcType || '',
         tx.vcModeAchat || '',
         this.getAmount(tx).toString(),
-        this.statutLabel
+        this.statutLabel,
       ],
     ];
-    const csv = rows.map(r => r.join(';')).join('\n');
+    const csv = rows.map((r) => r.join(';')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

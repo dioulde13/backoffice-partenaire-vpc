@@ -1,4 +1,12 @@
-import { Component, OnInit, inject, ChangeDetectorRef, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectorRef,
+  ViewChild,
+  ElementRef,
+  AfterViewInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ApiService, StatsData } from '../../services/api.service';
@@ -13,7 +21,7 @@ Chart.register(...registerables);
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css'
+  styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
   private apiService = inject(ApiService);
@@ -28,12 +36,13 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     reussies: 0,
     enAttente: 0,
     echecs: 0,
+    annulees: 0,
     totalTransactions: 0,
   };
 
   filter = {
     startDate: '',
-    endDate: ''
+    endDate: '',
   };
 
   isLoading = true;
@@ -62,7 +71,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
 
     const params = {
       startDate: this.filter.startDate || undefined,
-      endDate: this.filter.endDate || undefined
+      endDate: this.filter.endDate || undefined,
     };
 
     this.apiService.getStats(params).subscribe({
@@ -76,7 +85,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Erreur lors du chargement des statistiques.';
         this.notify.error('Impossible de charger les statistiques.');
-      }
+      },
     });
   }
 
@@ -87,13 +96,20 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     this.chart = new Chart(ctx, {
       type: 'doughnut',
       data: {
-        labels: ['Réussies', 'En attente', 'Échecs'],
-        datasets: [{
-          data: [this.stats.reussies, this.stats.enAttente, this.stats.echecs],
-          backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
-          borderWidth: 0,
-          hoverOffset: 15
-        }]
+        labels: ['Réussies', 'En attente', 'Échecs', 'Annulées'],
+        datasets: [
+          {
+            data: [
+              this.stats.reussies,
+              this.stats.enAttente,
+              this.stats.echecs,
+              this.stats.annulees,
+            ],
+            backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#6b7280'],
+            borderWidth: 0,
+            hoverOffset: 15,
+          },
+        ],
       },
       options: {
         responsive: true,
@@ -104,11 +120,8 @@ export class DashboardComponent implements OnInit, AfterViewInit {
             labels: {
               usePointStyle: true,
               padding: 20,
-              font: {
-                family: 'Inter',
-                size: 12
-              }
-            }
+              font: { family: 'Inter', size: 12 },
+            },
           },
           tooltip: {
             backgroundColor: '#1f2937',
@@ -116,11 +129,11 @@ export class DashboardComponent implements OnInit, AfterViewInit {
             titleFont: { size: 14 },
             bodyFont: { size: 13 },
             cornerRadius: 8,
-            displayColors: true
-          }
+            displayColors: true,
+          },
         },
-        cutout: '70%'
-      }
+        cutout: '70%',
+      },
     });
   }
 
@@ -129,14 +142,15 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       this.chart.data.datasets[0].data = [
         this.stats.reussies,
         this.stats.enAttente,
-        this.stats.echecs
+        this.stats.echecs,
+        this.stats.annulees,
       ];
       this.chart.update();
     }
   }
 
   get totalVignettes(): number {
-    return this.stats.reussies + this.stats.enAttente + this.stats.echecs;
+    return this.stats.reussies + this.stats.enAttente + this.stats.echecs + this.stats.annulees;
   }
 
   barWidth(valeur: number): string {

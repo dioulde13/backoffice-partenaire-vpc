@@ -8,30 +8,32 @@
       <button class="btn btn-outline btn-sm" (click)="exportToPdf()" [disabled]="isLoading">
         <span class="icon">📄</span> PDF
       </button>
-      <!-- <button class="btn btn-outline btn-sm" (click)="exportData()" [disabled]="isExporting">
-        <span *ngIf="!isExporting"><span class="icon">📥</span> CSV</span>
-        <span *ngIf="isExporting">...</span>
-      </button> -->
     </div>
   </div>
 
+  <!-- ─── Filtres ───────────────────────────────────────────── -->
   <div class="card glass filters-card mb-4">
     <div class="filters-grid">
       <div class="form-group">
         <label class="form-label">Date Début</label>
-        <input type="date" class="form-control" [(ngModel)]="filter.startDate">
+        <input type="date" class="form-control" [(ngModel)]="filter.startDate" />
       </div>
       <div class="form-group">
         <label class="form-label">Date Fin</label>
-        <input type="date" class="form-control" [(ngModel)]="filter.endDate">
+        <input type="date" class="form-control" [(ngModel)]="filter.endDate" />
       </div>
       <div class="form-group">
         <label class="form-label">Référence</label>
-        <input type="text" class="form-control" placeholder="REF-..." [(ngModel)]="filter.reference">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="REF-..."
+          [(ngModel)]="filter.reference"
+        />
       </div>
       <div class="form-group">
         <label class="form-label">Téléphone</label>
-        <input type="tel" class="form-control" placeholder="+224..." [(ngModel)]="filter.phone">
+        <input type="tel" class="form-control" placeholder="+224..." [(ngModel)]="filter.phone" />
       </div>
     </div>
     <div class="filter-actions mt-3">
@@ -44,7 +46,7 @@
     </div>
   </div>
 
-  <!-- ─── Skeleton Loading State ────────────────────────────── -->
+  <!-- ─── Skeleton ─────────────────────────────────────────── -->
   <div class="card table-card" *ngIf="isLoading">
     <div class="table-responsive">
       <table class="table">
@@ -67,44 +69,22 @@
         </thead>
         <tbody>
           <tr *ngFor="let i of skeletonRows">
+            <td><div class="skeleton" style="width: 90px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 100px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 110px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 90px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 80px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 70px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 110px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 100px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 80px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 70px; height: 1rem"></div></td>
+            <td><div class="skeleton" style="width: 120px; height: 1rem"></div></td>
             <td>
-              <div class="skeleton" style="width:90px;height:1rem"></div>
+              <div class="skeleton" style="width: 75px; height: 22px; border-radius: 999px"></div>
             </td>
             <td>
-              <div class="skeleton" style="width:100px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:110px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:90px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:80px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:70px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:110px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:100px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:80px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:70px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:120px;height:1rem"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:75px;height:22px;border-radius:999px"></div>
-            </td>
-            <td>
-              <div class="skeleton" style="width:28px;height:28px;border-radius:50%"></div>
+              <div class="skeleton" style="width: 28px; height: 28px; border-radius: 50%"></div>
             </td>
           </tr>
         </tbody>
@@ -112,12 +92,15 @@
     </div>
   </div>
 
-  <!-- Error State -->
+  <!-- ─── Erreur ───────────────────────────────────────────── -->
   <div class="alert alert-danger" *ngIf="errorMessage && !isLoading">
     <span>⚠️</span> {{ errorMessage }}
-    <button class="btn btn-sm btn-outline" (click)="loadAllData()" style="margin-left: auto;">Réessayer</button>
+    <button class="btn btn-sm btn-outline" (click)="loadAllData()" style="margin-left: auto">
+      Réessayer
+    </button>
   </div>
 
+  <!-- ─── Tableau ──────────────────────────────────────────── -->
   <div class="card table-card" *ngIf="!isLoading && !errorMessage">
     <div class="table-responsive">
       <table class="table">
@@ -140,24 +123,38 @@
         </thead>
         <tbody>
           <tr *ngFor="let tx of paginatedTransactions" class="hoverable" (click)="openDetails(tx)">
-            <td>{{ getDate(tx) | date:'dd/MM/yyyy HH:mm':'+0000' }}</td>
-            <td><span class="ref-badge">{{ getRef(tx) || '—' }}</span></td>
-            <td><span class="ref-badge ref-badge-sm">{{ tx.ReferencePartenaire || '—' }}</span></td>
+            <td>{{ getDate(tx) | date: 'dd/MM/yyyy HH:mm' : '+0000' }}</td>
+            <td>
+              <span class="ref-badge">{{ getRef(tx) || '—' }}</span>
+            </td>
+            <td>
+              <span class="ref-badge ref-badge-sm">{{ tx.ReferencePartenaire || '—' }}</span>
+            </td>
             <td>{{ getPhone(tx) || '—' }}</td>
             <td class="font-bold">{{ getAmount(tx) | number }} GNF</td>
-            <td><span class="type-badge">{{ getType(tx) || '—' }}</span></td>
+            <td>
+              <span class="type-badge">{{ getType(tx) || '—' }}</span>
+            </td>
             <td class="small">{{ tx.vcDescription || '—' }}</td>
             <td class="mono small">{{ tx.vcChassi || '—' }}</td>
             <td>{{ getPlaque(tx) || '—' }}</td>
-            <td><span class="type-badge">{{ tx.vcModeAchat || '—' }}</span></td>
+            <td>
+              <span class="type-badge">{{ tx.vcModeAchat || '—' }}</span>
+            </td>
             <td class="mono small">{{ tx.vcNumVignetteComplet || '—' }}</td>
             <td>
               <span class="status-badge" [ngClass]="getStatusClass(tx)">
-                {{ getStatus(tx) }}
+                {{ getStatusLabel(tx) }}
               </span>
             </td>
             <td>
-              <button class="action-btn" (click)="openDetails(tx)" title="Voir détails">👁️</button>
+              <button
+                class="action-btn"
+                (click)="openDetails(tx); $event.stopPropagation()"
+                title="Voir détails"
+              >
+                👁️
+              </button>
             </td>
           </tr>
           <tr *ngIf="paginatedTransactions.length === 0">
@@ -169,16 +166,24 @@
 
     <!-- Pagination -->
     <div class="pagination-bar" *ngIf="totalPages > 1">
-      <button class="page-btn" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">← Précédent</button>
-      <span class="page-info">Page {{ currentPage }} sur {{ totalPages }} ({{ totalItems }} résultats)</span>
-      <button class="page-btn" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Suivant
-        →</button>
+      <button class="page-btn" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
+        ← Précédent
+      </button>
+      <span class="page-info"
+        >Page {{ currentPage }} sur {{ totalPages }} ({{ totalItems }} résultats)</span
+      >
+      <button
+        class="page-btn"
+        (click)="goToPage(currentPage + 1)"
+        [disabled]="currentPage === totalPages"
+      >
+        Suivant →
+      </button>
     </div>
   </div>
-
 </div>
 
-<!-- ─── Modal Détails Transaction ────────────────────────── -->
+<!-- ─── Modal Détails ─────────────────────────────────────── -->
 <div class="modal-overlay" *ngIf="showModal" (click)="closeDetails()">
   <div class="modal-content animate-scale-up" (click)="$event.stopPropagation()">
     <div class="modal-header">
@@ -190,17 +195,19 @@
       <div class="detail-grid">
         <div class="detail-item">
           <label>Date & Heure</label>
-          <span>{{ getDate(selectedTransaction) | date:'dd/MM/yyyy HH:mm:ss':'+0000' }}</span>
+          <span>{{ getDate(selectedTransaction) | date: 'dd/MM/yyyy HH:mm:ss' : '+0000' }}</span>
         </div>
         <div class="detail-item">
           <label>Statut</label>
-          <span class="status-badge" [ngClass]="getStatusClass(selectedTransaction)">{{ getStatus(selectedTransaction)
-            }}</span>
+          <span class="status-badge" [ngClass]="getStatusClass(selectedTransaction)">
+            {{ getStatusLabel(selectedTransaction) }}
+          </span>
         </div>
         <div class="detail-item">
           <label>Référence VPC</label>
-          <span style="color: var(--primary-color); font-family: monospace;">{{ selectedTransaction.vcReference
-            }}</span>
+          <span style="color: var(--primary-color); font-family: monospace">
+            {{ selectedTransaction.vcReference || '—' }}
+          </span>
         </div>
         <div class="detail-item">
           <label>Référence Partenaire</label>
@@ -208,20 +215,23 @@
         </div>
         <div class="detail-item">
           <label>Téléphone</label>
-          <span>{{ getPhone(selectedTransaction) }}</span>
+          <span>{{ getPhone(selectedTransaction) || '—' }}</span>
         </div>
         <div class="detail-item">
           <label>Montant Total</label>
-          <span style="color: var(--primary-color); font-size: 1.1rem;">{{ getAmount(selectedTransaction) | number }}
-            GNF</span>
+          <span style="color: var(--primary-color); font-size: 1.1rem">
+            {{ getAmount(selectedTransaction) | number }} GNF
+          </span>
         </div>
         <div class="detail-item">
           <label>Plaque</label>
-          <span style="color: var(--primary-color); font-size: 1.1rem;">{{ selectedTransaction.vcPlaque }}</span>
+          <span style="color: var(--primary-color); font-size: 1.1rem">
+            {{ selectedTransaction.vcPlaque || '—' }}
+          </span>
         </div>
         <div class="detail-item">
           <label>Châssis</label>
-          <span style="font-family: monospace;">{{ selectedTransaction.vcChassi }}</span>
+          <span style="font-family: monospace">{{ selectedTransaction.vcChassi || '—' }}</span>
         </div>
         <div class="detail-item">
           <label>Type de vignette</label>
@@ -229,15 +239,15 @@
         </div>
         <div class="detail-item">
           <label>Mode d'achat</label>
-          <span>{{ selectedTransaction.vcModeAchat }}</span>
+          <span>{{ selectedTransaction.vcModeAchat || '—' }}</span>
         </div>
         <div class="detail-item full-width">
           <label>N° Vignette Complet</label>
-          <span style="color: #10b981;">{{ selectedTransaction.vcNumVignetteComplet }}</span>
+          <span style="color: #10b981">{{ selectedTransaction.vcNumVignetteComplet || '—' }}</span>
         </div>
         <div class="detail-item full-width">
-          <label>Vignette</label>
-          <span>{{ selectedTransaction.vcDescription }}</span>
+          <label>Catégorie</label>
+          <span>{{ selectedTransaction.vcDescription || '—' }}</span>
         </div>
       </div>
     </div>

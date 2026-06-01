@@ -61,6 +61,7 @@ export interface StatsData {
   reussies: number;
   enAttente: number;
   echecs: number;
+  annulees: number;
   totalTransactions: number;
 }
 
@@ -75,13 +76,13 @@ export interface PartnerData {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ApiService {
   private apiUrl = environment.apiUrl;
   private statsCache: StatsData | null = null;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   // Utilitaire : extrait `res.data` si la réponse enveloppe les données
   private extractData<T>(res: any): T {
@@ -117,24 +118,53 @@ export class ApiService {
     }
     return this.http
       .get<any>(`${this.apiUrl}/transactions`, { params })
-      .pipe(map(res => this.extractData<TransactionsData>(res)));
+      .pipe(map((res) => this.extractData<TransactionsData>(res)));
   }
 
   searchTransaction(reference: string): Observable<Transaction> {
     return this.http
       .get<any>(`${this.apiUrl}/transactions/search/${encodeURIComponent(reference)}`)
-      .pipe(map(res => this.extractData<Transaction>(res)));
+      .pipe(map((res) => this.extractData<Transaction>(res)));
   }
 
-  getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
-    let params = new HttpParams();
-    if (filters) {
-      if (filters.startDate) params = params.set('startDate', filters.startDate);
-      if (filters.endDate) params = params.set('endDate', filters.endDate);
-    }
+  // getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
+  //   let params = new HttpParams();
+  //   if (filters) {
+  //     if (filters.startDate) params = params.set('startDate', filters.startDate);
+  //     if (filters.endDate) params = params.set('endDate', filters.endDate);
+  //   }
 
-    return this.http.get<any>(`${this.apiUrl}/transactions/stats`, { params }).pipe(
-      map(res => this.extractData<StatsData>(res))
+  //   return this.http
+  //     .get<any>(`${this.apiUrl}/transactions/stats`, { params })
+  //     .pipe(map((res) => this.extractData<StatsData>(res)));
+  // }
+
+  getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
+    return this.getTransactions({
+      ...filters,
+      limit: 1000,
+    }).pipe(
+      map((data) => {
+        const transactions = data.transactions;
+
+        const reussies = transactions.filter((t) => t.vcStatut === 'Success').length;
+        const annulees = transactions.filter((t) => t.vcStatut === 'CANCELED').length;
+        const echecs = transactions.filter((t) => t.vcStatut === 'Failed').length;
+        const enAttente = transactions.filter((t) => t.vcStatut === 'PENDING').length;
+
+        const totalMontant = transactions
+          .filter((t) => t.vcStatut === 'Success')
+          .reduce((sum, t) => sum + (t.mMontant || 0), 0);
+
+        return {
+          totalMontant,
+          reussies,
+          enAttente,
+          echecs,
+          annulees,
+          totalTransactions: data.pagination.total,
+        };
+      }),
     );
   }
 
@@ -162,7 +192,7 @@ export class ApiService {
   getPartnerProfile(): Observable<PartnerData> {
     return this.http
       .get<any>(`${this.apiUrl}/partners/profile`)
-      .pipe(map(res => this.extractData<PartnerData>(res)));
+      .pipe(map((res) => this.extractData<PartnerData>(res)));
   }
 
   // ─── User Management ───────────────────────────────────────
@@ -170,7 +200,7 @@ export class ApiService {
   getUsers(): Observable<any> {
     return this.http
       .get<any>(`${this.apiUrl}/auth/users`)
-      .pipe(map(res => this.extractData<any>(res)));
+      .pipe(map((res) => this.extractData<any>(res)));
   }
 
   addUser(userData: any): Observable<any> {
@@ -180,6 +210,6 @@ export class ApiService {
   getPartners(): Observable<any> {
     return this.http
       .get<any>(`${this.apiUrl}/partners`)
-      .pipe(map(res => this.extractData<any>(res)));
+      .pipe(map((res) => this.extractData<any>(res)));
   }
 }

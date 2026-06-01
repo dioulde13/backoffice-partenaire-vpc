@@ -1,5 +1,4 @@
 .page {
-  /* max-width: 800px; */
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -136,6 +135,10 @@
   color: #991b1b;
 }
 
+.badge-annule-text {
+  color: #6b21a8;
+}
+
 /* ─── Montant Box ─────────────────────────────────── */
 .montant-box {
   display: flex;
@@ -247,6 +250,11 @@
   color: #991b1b;
 }
 
+.badge-annule {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
 /* ─── Skeleton ────────────────────────────────────── */
 .skeleton {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
@@ -260,7 +268,6 @@
   0% {
     background-position: 200% 0;
   }
-
   100% {
     background-position: -200% 0;
   }
@@ -271,7 +278,6 @@
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
