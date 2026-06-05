@@ -56,6 +56,21 @@ export interface TransactionsData {
   };
 }
 
+export interface VignetteCheckResponse {
+  status: number;
+  message: string;
+  success?: boolean;
+  env?: string;
+  plaque?: string;
+  data?: {
+    status?: number;
+    message?: string;
+    data?: any;
+    [key: string]: any;
+  };
+  external?: any;
+}
+
 export interface StatsData {
   totalMontant: number;
   reussies: number;
@@ -127,45 +142,49 @@ export class ApiService {
       .pipe(map((res) => this.extractData<Transaction>(res)));
   }
 
-  // getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
-  //   let params = new HttpParams();
-  //   if (filters) {
-  //     if (filters.startDate) params = params.set('startDate', filters.startDate);
-  //     if (filters.endDate) params = params.set('endDate', filters.endDate);
-  //   }
+  checkVignette(plaque: string, env: 'dev' | 'prod' = 'dev'): Observable<VignetteCheckResponse> {
+    let params = new HttpParams().set('plaque', plaque).set('env', env);
+    return this.http.get<VignetteCheckResponse>(`${this.apiUrl}/vignette/check`, { params });
+  }
 
-  //   return this.http
-  //     .get<any>(`${this.apiUrl}/transactions/stats`, { params })
-  //     .pipe(map((res) => this.extractData<StatsData>(res)));
+  // getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
+  //   return this.getTransactions({
+  //     ...filters,
+  //     limit: 1000,
+  //   }).pipe(
+  //     map((data) => {
+  //       const transactions = data.transactions;
+
+  //       const reussies = transactions.filter((t) => t.vcStatut === 'Success').length;
+  //       const annulees = transactions.filter((t) => t.vcStatut === 'CANCELED').length;
+  //       const echecs = transactions.filter((t) => t.vcStatut === 'Failed').length;
+  //       const enAttente = transactions.filter((t) => t.vcStatut === 'PENDING').length;
+
+  //       const totalMontant = transactions
+  //         .filter((t) => t.vcStatut === 'Success')
+  //         .reduce((sum, t) => sum + (t.mMontant || 0), 0);
+
+  //       return {
+  //         totalMontant,
+  //         reussies,
+  //         enAttente,
+  //         echecs,
+  //         annulees,
+  //         totalTransactions: data.pagination.total,
+  //       };
+  //     }),
+  //   );
   // }
 
   getStats(filters?: { startDate?: string; endDate?: string }): Observable<StatsData> {
-    return this.getTransactions({
-      ...filters,
-      limit: 1000,
-    }).pipe(
-      map((data) => {
-        const transactions = data.transactions;
-
-        const reussies = transactions.filter((t) => t.vcStatut === 'Success').length;
-        const annulees = transactions.filter((t) => t.vcStatut === 'CANCELED').length;
-        const echecs = transactions.filter((t) => t.vcStatut === 'Failed').length;
-        const enAttente = transactions.filter((t) => t.vcStatut === 'PENDING').length;
-
-        const totalMontant = transactions
-          .filter((t) => t.vcStatut === 'Success')
-          .reduce((sum, t) => sum + (t.mMontant || 0), 0);
-
-        return {
-          totalMontant,
-          reussies,
-          enAttente,
-          echecs,
-          annulees,
-          totalTransactions: data.pagination.total,
-        };
-      }),
-    );
+    let params = new HttpParams();
+    if (filters) {
+      if (filters.startDate) params = params.set('startDate', filters.startDate);
+      if (filters.endDate) params = params.set('endDate', filters.endDate);
+    }
+    return this.http
+      .get<any>(`${this.apiUrl}/transactions/stats`, { params })
+      .pipe(map((res) => this.extractData<StatsData>(res)));
   }
 
   exportTransactions(filters?: {

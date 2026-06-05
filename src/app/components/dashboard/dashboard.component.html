@@ -102,22 +102,22 @@
         <div class="legend-item">
           <span class="legend-icon bg-success-light">✅</span>
           <span class="label">Réussies</span>
-          <span class="value">{{ barWidth(stats.reussies) }}</span>
+          <span class="value">{{ formatPercent(stats.reussies) }}</span>
         </div>
         <div class="legend-item">
           <span class="legend-icon bg-warning-light">⏳</span>
           <span class="label">En attente</span>
-          <span class="value">{{ barWidth(stats.enAttente) }}</span>
+          <span class="value">{{ formatPercent(stats.enAttente) }}</span>
         </div>
         <div class="legend-item">
           <span class="legend-icon bg-danger-light">❌</span>
           <span class="label">Échecs</span>
-          <span class="value">{{ barWidth(stats.echecs) }}</span>
+          <span class="value">{{ formatPercent(stats.echecs) }}</span>
         </div>
         <div class="legend-item">
           <span class="legend-icon bg-neutral-light">🚫</span>
           <span class="label">Annulées</span>
-          <span class="value">{{ barWidth(stats.annulees) }}</span>
+          <span class="value">{{ formatPercent(stats.annulees) }}</span>
         </div>
       </div>
     </div>

@@ -1,21 +1,42 @@
 <aside class="sidebar glass" [class.collapsed]="isCollapsed">
   <div class="sidebar-header">
     <div class="logo-container">
-      <img src="assets/logoLogin.png" alt="VPC Logo" class="logo-img">
+      <img src="assets/logoLogin.png" alt="VPC Logo" class="logo-img" />
       <h2 *ngIf="!isCollapsed">VPC</h2>
     </div>
     <button class="close-btn" (click)="onClose()">✕</button>
   </div>
   <ul class="nav-links">
-    <li><a routerLink="/dashboard" routerLinkActive="active" (click)="onClose()"><span class="icon">📊</span>
-        <span class="link-text" *ngIf="!isCollapsed">Tableau de bord</span></a></li>
-    <li><a routerLink="/transactions" routerLinkActive="active" (click)="onClose()"><span class="icon">💳</span>
-        <span class="link-text" *ngIf="!isCollapsed">Transactions</span></a></li>
-    <li><a routerLink="/VerifierTransaction" routerLinkActive="active" (click)="onClose()"><span class="icon">💳</span>
-        <span class="link-text" *ngIf="!isCollapsed">Vérifier statut Transaction</span></a></li>
-    <li *ngIf="isAdmin"><a routerLink="/users" routerLinkActive="active" (click)="onClose()"><span
-          class="icon">👥</span>
-        <span class="link-text" *ngIf="!isCollapsed">Gestion Utilisateurs</span></a></li>
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="onClose()"
+        ><span class="icon">📊</span>
+        <span class="link-text" *ngIf="!isCollapsed">Tableau de bord</span></a
+      >
+    </li>
+    <li>
+      <a routerLink="/transactions" routerLinkActive="active" (click)="onClose()"
+        ><span class="icon">💳</span>
+        <span class="link-text" *ngIf="!isCollapsed">Transactions</span></a
+      >
+    </li>
+    <li>
+      <a routerLink="/VerifierTransaction" routerLinkActive="active" (click)="onClose()"
+        ><span class="icon">💳</span>
+        <span class="link-text" *ngIf="!isCollapsed">Vérifier statut Transaction</span></a
+      >
+    </li>
+    <li>
+      <a routerLink="/vignette" routerLinkActive="active" (click)="onClose()"
+        ><span class="icon">🚘</span>
+        <span class="link-text" *ngIf="!isCollapsed">Vérification Vignette</span></a
+      >
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/users" routerLinkActive="active" (click)="onClose()"
+        ><span class="icon">👥</span>
+        <span class="link-text" *ngIf="!isCollapsed">Gestion Utilisateurs</span></a
+      >
+    </li>
   </ul>
 </aside>
 <div class="sidebar-overlay" *ngIf="!isCollapsed" (click)="onClose()"></div>

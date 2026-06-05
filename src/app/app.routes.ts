@@ -9,30 +9,45 @@ export const routes: Routes = [
   { path: 'otp', component: OtpComponent },
   {
     path: '',
-    loadComponent: () => import('./layout/main-layout/main-layout.component').then(m => m.MainLayoutComponent),
+    loadComponent: () =>
+      import('./layout/main-layout/main-layout.component').then((m) => m.MainLayoutComponent),
     canActivate: [authGuard],
     children: [
       {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadComponent: () =>
+          import('./components/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
         path: 'transactions',
-        loadComponent: () => import('./components/transactions/transactions.component').then(m => m.TransactionsComponent)
+        loadComponent: () =>
+          import('./components/transactions/transactions.component').then(
+            (m) => m.TransactionsComponent,
+          ),
       },
       {
         path: 'VerifierTransaction',
-        loadComponent: () => import('./components/transaction-search/transaction-search').then(m => m.TransactionSearch)
+        loadComponent: () =>
+          import('./components/transaction-search/transaction-search').then(
+            (m) => m.TransactionSearch,
+          ),
+      },
+      {
+        path: 'vignette',
+        loadComponent: () =>
+          import('./components/vignette/vignette.component').then((m) => m.VignetteComponent),
       },
       {
         path: 'profile',
-        loadComponent: () => import('./components/profile/profile.component').then(m => m.ProfileComponent)
+        loadComponent: () =>
+          import('./components/profile/profile.component').then((m) => m.ProfileComponent),
       },
       {
         path: 'users',
-        loadComponent: () => import('./components/users/users.component').then(m => m.UsersComponent)
-      }
-    ]
+        loadComponent: () =>
+          import('./components/users/users.component').then((m) => m.UsersComponent),
+      },
+    ],
   },
-  { path: '**', redirectTo: '/login' }
+  { path: '**', redirectTo: '/login' },
 ];

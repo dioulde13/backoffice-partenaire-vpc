@@ -1,0 +1,80 @@
+<div class="page premium-page">
+  <div class="header-row">
+    <div>
+      <h2 class="page-title">Vérification de plaque</h2>
+      <p class="page-subtitle">Vérifiez la validité d'une vignette rapidement.</p>
+    </div>
+  </div>
+
+  <div class="card form-card">
+    <div class="form-row">
+      <label for="plaque">Numéro de plaque</label>
+      <input
+        id="plaque"
+        type="text"
+        class="text-input"
+        [class.input-error]="notFound"
+        placeholder="BM544002"
+        [(ngModel)]="plaqueInput"
+        [disabled]="isLoading"
+        autocomplete="off"
+      />
+      <span class="not-found-msg" *ngIf="notFound">
+        ⚠️ Numéro d'immatriculation introuvable .
+      </span>
+    </div>
+
+    <div class="button-row">
+      <button class="btn btn-primary" (click)="verifier()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Vérifier</span>
+        <span *ngIf="isLoading">Vérification...</span>
+      </button>
+      <button class="btn btn-secondary" (click)="reinitialiser()" [disabled]="isLoading">
+        Réinitialiser
+      </button>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
+  </div>
+
+  <!-- Card résultat -->
+  <div class="card result-card" *ngIf="!isLoading && result && !notFound && resultData">
+    <div class="result-header">
+      <div>
+        <p class="result-title">Résultat de vérification</p>
+        <p class="result-subtitle">{{ resultMessage }}</p>
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <span class="item-label">Plaque</span>
+        <span class="item-value">{{ resultData?.plaque || resultData?.Plaque || '-' }}</span>
+      </div>
+      <div class="result-item">
+        <span class="item-label">Châssis</span>
+        <span class="item-value">{{ resultData?.chassi || resultData?.chassis || '-' }}</span>
+      </div>
+      <div class="result-item full-width">
+        <span class="item-label">Statut</span>
+        <span
+          class="item-value statut-badge"
+          [class.statut-success]="isValide"
+          [class.statut-danger]="isNonPaye"
+        >
+          {{ resultData?.statut || resultData?.status || '-' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="raw-response" *ngIf="result.external">
+      <p class="section-title">Réponse brute</p>
+      <pre>{{ result.external | json }}</pre>
+    </div>
+  </div>
+
+  <div class="card empty-state" *ngIf="!isLoading && !result && !errorMessage && !notFound">
+    <p class="empty-title">Aucune vérification lancée</p>
+    <p class="empty-sub">Entrez un numéro de plaque pour démarrer.</p>
+  </div>
+</div>
